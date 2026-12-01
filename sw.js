@@ -11,7 +11,7 @@
  * - VERSION تُختم تلقائياً بتاريخ البناء عند التغليف (tools/package-upload.sh)
  *   فتُحذف أصول النسخ القديمة وأي صورة مخزّنة سابقاً بعد كل نشر.
  */
-const VERSION = "v5-202611122300";
+const VERSION = "v5-202611301703";
 const SHELL_CACHE = "mystore-shell-" + VERSION;
 const ASSET_CACHE = "mystore-assets-" + VERSION;
 const IMG_CACHE = "mystore-img-" + VERSION;
@@ -177,13 +177,14 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
 
   // تنقلات صفحات الـ SPA — الصفحات الثابتة المستقلة (/download، /privacy،
-  // /delete-account، robots/sitemap) لا نتدخل فيها (الغلاف القديم ليس بديلاً عنها)
+  // /delete-account، robots/sitemap) ولوحة الإدارة /admin (إلها SW لحالها) لا نتدخل فيها (الغلاف القديم ليس بديلاً عنها)
   if (req.mode === "navigate") {
     if (
       url.origin === self.location.origin &&
       url.pathname.indexOf("/mysyrianstoreweb/download") !== 0 &&
       url.pathname.indexOf("/mysyrianstoreweb/privacy") !== 0 &&
       url.pathname.indexOf("/mysyrianstoreweb/delete-account") !== 0 &&
+      url.pathname.indexOf("/admin") !== 0 &&
       url.pathname.indexOf(".") === -1
     ) {
       event.respondWith(networkFirstNav(req));
